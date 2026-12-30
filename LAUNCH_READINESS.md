@@ -13,7 +13,7 @@ Spec: /home/user/uploads/space-rtl-spec.md. Thresholds were not changed.
 | SC-002 | CRC-8 blackbox matches golden 100% | 64/64 entries CRC-correct, golden trace matches | test_crc8_blackbox_matches_golden_trace | PASS |
 | SC-003 | 100% register discovery vs audit | 24/24 registers; source-derived audit: 0 missing, 0 extra | Source-regex audit (not committed as a test) | PASS |
 | SC-003 | 0 simulator crashes over ≥1000 trials | 0 crashes over 2000 baseline + 2000 hardened per-flop trials | build/baseline.json, build/closure/ | PASS |
-| SC-003 | 100% bit-exact replay | Plan determinism verified; full campaign digest replay NOT re-run | test_replay_is_bit_exact (plan-level only) | **PARTIAL** |
+| SC-003 | 100% bit-exact replay | Full 1000-trial campaigns replayed from their manifests and digests match: baseline gnc_cone and full_chip, hardened gnc_cone and full_chip (4/4). Also the 100-trial demo baseline | per_flop_campaign replay (digests in build/baseline.json and build/closure/*/campaign_results.json) | PASS |
 | SC-004 | Physics vs closed form ≤ 1e-6 rel. | 16/16 analytical tests | pytest tests/test_physics_analytical.py | PASS |
 | SC-005 | Dashboard renders 1000-trial data < 2.0 s | 0.64 s (figure build 0.47 s cold + HTML 0.17 s); headless, not a browser paint | build_figures on build/baseline.json | PASS |
 | SC-006 | LEC 0 unproven cells | 40-cycle bounded SAT miter from reset: SUCCESS, scc 0. Unbounded equiv_induct did not finish in 10 min; 120-cycle miter OOM-killed | build/lec/final_result.json | **PASS (bounded only)** |
@@ -21,10 +21,11 @@ Spec: /home/user/uploads/space-rtl-spec.md. Thresholds were not changed.
 | SC-006 | Cell overhead ≤ 35% | 3166 → 3293 cells = +4.01% (same flow both sides) | area_raw() | PASS |
 | SC-007 | 0 uncommanded FIRE from SAFE, exhaustive single-bit | 0 of 3886 single-bit SEUs | campaign safe sweep | PASS |
 | SC-007 | 100% recovery, 100 SEUs ≥2 cycles apart | 100/100 recovered; fire 482 with 0 SEUs and with 100 SEUs (shift is from the plan's encoder jitter, not from SEUs; see note) | campaign sequential scrub | PASS |
+| R-01 | Icarus vs Verilator propagation parity | Canary 100% on both simulators; final netlist 50-trial sample (golden, 100-SEU sequential, 48 Monte Carlo): 0 mismatches on fire, abort, final state, CRC, copy checks | tests/test_propagation_parity.py; sample run in this session | PASS (sample; full-campaign parity not run) |
 | SC-008 | OpenLane sky130: 0 DRC/LVS/setup-hold | Not run: OpenLane, docker, and sky130 PDK unavailable | signoff/openlane_runner.py → NOT_RUN | **NOT RUN** |
 | SC-009 | Clean `docker run ghcr.io/<org>/spacertl:1.0.0 demo` | Not built or run: no docker on host. Dockerfile written, unverified | docker/Dockerfile | **NOT RUN** |
 
-**Summary: 9 gates pass fully or in part; 2 fail (SC-001, SC-002 baseline threshold); 2 not run (SC-008, SC-009); SC-003 replay partial; SC-006 LEC bounded.**
+**Summary: SC-003 replay PASS, SC-004/005/007 PASS; SC-006 PASS with a bounded LEC only; SC-001 and SC-002 (baseline threshold) FAIL; SC-008 and SC-009 NOT RUN.**
 The test suite: 28 pass, 1 fails (SC-002 baseline threshold).
 
 ## CI status (intentionally red)
@@ -41,7 +42,15 @@ structure, and the other reference checks) pass.
 - §4.2 port contract: all 10 top-level ports of `kinetic_release_ctrl` match the spec names, directions, and widths.
 - `tests/test_propagation_parity.py`: passes (Icarus canary 100%, Verilator canary 100%).
 - Fire-cycle note (resolved): `sequential_plan` adds encoder-pulse jitter `[-1,-2,-1,2,0,-1]`, while `golden_plan()` uses zero jitter. The no-fault reference with the same jitter also fires at 482, so the SEUs cause no timing shift. An earlier bisect that assumed a 480 baseline was invalid and is discarded.
-- Still outstanding: OpenLane runs (SC-008, not available on this host), Docker build and run (SC-009, not available), Verilator parity on the full netlist, and the full repo tree conformance pass.
+- Spec conformance (§4.1 tree, §4.4 CLI): all §4.1 files present; the six §4.4 subcommands are present.
+- Known deviations from the spec (not fixed, recorded):
+  1. Extra tracked files outside §4.1: `spacertl/chamber/tb_kinetic.py` (Cocotb testbench) and the package `__init__.py` markers.
+  2. Artifact names: we write `build/signoff.json` and `build/baseline.json`; the spec names `signoff_report.json` (§4.3, FR-007) and `baseline_campaign_results.json` (SC-002).
+  3. Campaign result shape: `baseline.json` nests populations under `populations`; the spec's `campaign_results.json` requires `register_rankings` with `est_tmr_overhead_cells`, which our per-population results lack.
+  4. The `verify` subcommand name follows §4.4; FR-008 says `verify-lec`.
+  Fixing 1–3 means changing the writers, regenerating results, and updating the tests and CI paths. Not done in this session.
+- Area values: the closure area (3166 → 3293) is reproduced by `area_raw()` on both netlists, not hand-entered.
+- Still outstanding: OpenLane runs (SC-008, not available on this host), Docker build and run (SC-009, not available), SC-001 timing on a 4-core machine, and the SC-002 threshold decision.
 - The spec's no-deferral rule is therefore NOT met. This is reported, not hidden.
 
 ## Findings to act on
