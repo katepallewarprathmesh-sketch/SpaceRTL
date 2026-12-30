@@ -35,7 +35,7 @@ On a 2-core host the demo took 1077 s (about 18 minutes) in the latest run (see 
 ## Status
 See LAUNCH_READINESS.md for the gate-by-gate closure table. Launch is NOT ready:
 SC-001 (demo 1077 s on 2 cores, budget 5 min) and SC-002 (baseline 4.2% vs >15%) fail,
-SC-008 (OpenLane) and SC-009 (Docker) were not run on this host.
+SC-008 (OpenLane sign-off) is blocked: the OpenROAD build available here is too new for OpenLane 2.3.10 (lint and synthesis pass; pre-PNR STA fails). SC-009 was run as a non-Docker substitute (clean venv install + `spacertl demo`, exit 0); the Docker image was not built or run. See LAUNCH_READINESS.md.
 
 ## License
 Apache-2.0 OR LicenseRef-SpaceRTL-Commercial (see pyproject.toml).
