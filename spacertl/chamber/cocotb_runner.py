@@ -338,7 +338,8 @@ def run_demo(out: Path, trials: int = 1000, workers: int = 2, log=print,
     from spacertl.hardener.tmr_generator import harden_rtl
 
     out.mkdir(parents=True, exist_ok=True)
-    rtl = sorted(str(p) for p in (Path(__file__).resolve().parents[2] / "rtl").glob("*.sv"))
+    from spacertl.paths import rtl_dir
+    rtl = sorted(str(p) for p in rtl_dir().glob("*.sv"))
     log(f"[1/6] discovery + baseline campaigns ({trials}-trial per-flop, full chip and GNC cone)")
     base = baseline_campaign(rtl, out / "baseline", trials=trials, seed=42, workers=workers)
     (out / "baseline.json").write_text(json.dumps(base, indent=1))

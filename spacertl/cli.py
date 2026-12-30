@@ -12,16 +12,16 @@ from pathlib import Path
 import click
 
 from spacertl import __version__
+from spacertl.paths import rtl_dir
 
 TOP = "kinetic_release_ctrl"
 REPO = Path(__file__).resolve().parents[1]
-DEFAULT_RTL = REPO / "rtl"
 PROFILE = "kinetic_launch_v1"
 
 
 def _rtl_files(rtl: str | None) -> list[str]:
     if rtl is None:
-        return sorted(glob.glob(str(DEFAULT_RTL / "*.sv")))
+        return sorted(glob.glob(str(rtl_dir() / "*.sv")))
     p = Path(rtl)
     if p.is_dir():
         return sorted(glob.glob(str(p / "*.sv")))

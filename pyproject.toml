@@ -24,6 +24,9 @@ dev = ["pytest>=8", "ruff>=0.5"]
 [project.scripts]
 spacertl = "spacertl.cli:main"
 
+[tool.setuptools.data-files]
+"share/spacertl/rtl" = ["rtl/angular_tracker.sv", "rtl/blackbox_fifo.sv", "rtl/encoder_sync.sv", "rtl/kinetic_release_ctrl.sv", "rtl/lead_compensator.sv", "rtl/multi_inhibit_fsm.sv", "rtl/watchdog_monitor.sv"]
+
 [tool.setuptools.packages.find]
 include = ["spacertl*"]
 
