@@ -22,7 +22,7 @@ Spec: /home/user/uploads/space-rtl-spec.md. Thresholds were not changed.
 | SC-007 | 0 uncommanded FIRE from SAFE, exhaustive single-bit | 0 of 3886 single-bit SEUs | campaign safe sweep | PASS |
 | SC-007 | 100% recovery, 100 SEUs ≥2 cycles apart | 100/100 recovered; fire 482 with 0 SEUs and with 100 SEUs (shift is from the plan's encoder jitter, not from SEUs; see note) | campaign sequential scrub | PASS |
 | R-01 | Icarus vs Verilator propagation parity | Canary 100% on both simulators; final netlist 50-trial sample (golden, 100-SEU sequential, 48 Monte Carlo): 0 mismatches on fire, abort, final state, CRC, copy checks | tests/test_propagation_parity.py; sample run in this session | PASS (sample; full-campaign parity not run) |
-| SC-008 | OpenLane sky130_fd_sc_hd: 0 DRC / 0 LVS / 0 setup-hold | Dockerless OpenLane 2.3.10 + sky130A PDK (open_pdks 0fe599b). Lint and Yosys synthesis PASS (3725 cells, 26982 µm² mapped). Pre-PNR STA BLOCKED: the OpenROAD 26Q4 binary has no `define_corners`, which OpenLane 2.3.10 scripts require. No DRC/LVS/post-route numbers exist | `/var/tmp/olrun` (run log, not committed); signoff/openlane_runner.py | **NOT PASS (blocked)** |
+| SC-008 | OpenLane sky130_fd_sc_hd: 0 DRC / 0 LVS / 0 setup-hold | Dockerless OpenLane 2.3.10 + sky130A PDK (open_pdks 0fe599b). Lint and Yosys synthesis PASS (3725 cells, 26982 µm² mapped). Pre-PNR STA BLOCKED: the OpenROAD 26Q4 binary has no `define_corners`, which OpenLane 2.3.10 scripts require. No DRC/LVS/post-route numbers exist | signoff/openlane_runner.py. Run log was in /var/tmp/olrun, which was wiped with the toolchain (not recoverable) | **NOT PASS (blocked)** |
 | SC-009 | Clean `docker run ghcr.io/<org>/spacertl:1.0.0 demo` | **Docker not available on host. Substitute run (user-approved non-Docker path):** fresh clone of origin/main 9169c17 → clean Python 3.12 venv → `pip install` → `spacertl demo` from an empty directory. Exit 0, 1220 s on 2 cores, LEC PASS, reduction 100%, area +4.0114%. Docker image itself NOT built or run | `spacertl demo --out <dir>` (substitute) | **PASS (substitute); Docker NOT RUN** |
 
 
@@ -53,6 +53,7 @@ Latest CI runs (after 9169c17 and 56392fa) fail in the same place: `verify` step
   4. The `verify` subcommand name follows §4.4; FR-008 says `verify-lec`.
   Fixing 1–3 means changing the writers, regenerating results, and updating the tests and CI paths. Not done in this session.
 - Area values: the closure area (3166 → 3293) is reproduced by `area_raw()` on both netlists, not hand-entered.
+- SC-008 status: stopped and recorded as blocked (decision 2026-12-30). The OpenLane toolchain under /var/tmp was lost when the sandbox's /var/tmp was wiped, so the run cannot be resumed without rebuilding it.
 - Still outstanding: SC-008 sign-off (needs an OpenROAD build compatible with OpenLane 2.3.10; the 26Q4 binary is too new, and the tagged releases ship source only), the Docker image build and run for SC-009, SC-001 timing on a 4-core machine, and the SC-002 threshold decision.
 - Packaging bug found by the SC-009 substitute and fixed (commit 9169c17): wheel installs resolved `rtl/` inside site-packages and found no RTL. `spacertl/paths.py` now checks the source tree and then `<prefix>/share/spacertl/rtl`, which pyproject.toml installs.
 - The spec's no-deferral rule is therefore NOT met. This is reported, not hidden.
