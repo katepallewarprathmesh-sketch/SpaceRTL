@@ -1,0 +1,48 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+  packages: write
+  id-token: write
+jobs:
+  wheel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install build && python -m build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel
+          path: dist/*
+  image:
+    runs-on: ubuntu-latest
+    needs: wheel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push image
+        run: |
+          docker build -f docker/Dockerfile -t ghcr.io/${{ github.repository_owner }}/spacertl:${GITHUB_REF_NAME#v} .
+          docker push ghcr.io/${{ github.repository_owner }}/spacertl:${GITHUB_REF_NAME#v}
+      - name: Smoke test the published image (SC-009)
+        run: docker run --rm ghcr.io/${{ github.repository_owner }}/spacertl:${GITHUB_REF_NAME#v} demo
+  github-release:
+    runs-on: ubuntu-latest
+    needs: [wheel, image]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wheel
+          path: dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*

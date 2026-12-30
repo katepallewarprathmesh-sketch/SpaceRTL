@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spacertl"
+version = "1.0.0"
+description = "Virtual Space Chamber & Selective Auto-Hardener for synthesizable flight RTL"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0 OR LicenseRef-SpaceRTL-Commercial" }
+dependencies = [
+  "click>=8.1",
+  "numpy>=1.26",
+  "cocotb>=2.0,<2.1",
+  "plotly>=5.20",
+  "streamlit>=1.35",
+  "pandas>=2.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+spacertl = "spacertl.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["spacertl*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

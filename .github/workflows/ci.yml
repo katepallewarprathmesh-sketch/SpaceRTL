@@ -1,0 +1,26 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install toolchain (stock Yosys, Icarus, Verilator)
+        run: sudo apt-get update && sudo apt-get install -y yosys iverilog verilator
+      - run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check spacertl tests
+      - name: Physics (SC-004)
+        run: pytest tests/test_physics_analytical.py -q
+      - name: Propagation canary (precondition for SC-002/SC-003)
+        run: python -c "from spacertl.chamber.propagation_canary import run_propagation_canary as r; x=r('build/canary','icarus'); assert x['pct']==100.0, x"
+      - name: Reference RTL + hardened LEC (SC-002/SC-006/SC-007)
+        run: pytest tests/test_reference_rtl.py tests/test_hardener_lec.py -q
+      - name: End-to-end demo (SC-001/SC-009)
+        run: pytest tests/test_e2e_demo.py -q
