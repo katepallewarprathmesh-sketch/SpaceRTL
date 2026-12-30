@@ -38,6 +38,8 @@ xfailed. CI turns green only when this gate is met by a measured run or by an
 approved spec amendment. The other CI steps (lint, physics, canary, LEC, e2e
 structure, and the other reference checks) pass.
 
+Latest CI runs (after 9169c17 and 56392fa) fail in the same place: `verify` step 9 (reference RTL and hardened LEC; GitHub counts "Set up job" as step 1). The only failing test is `test_baseline_class2_exceeds_15_percent_gnc` (SC-002 baseline, expected red). Reproduced in a fresh clone of 56392fa: lint and physics pass, the e2e tests pass, and the baseline test fails with the 4.2% measured value. Logs need GitHub sign-in, so this comes from a local reproduction, not the runner log.
+
 ## Spec items not completed
 - T001: Dockerfile, ci.yml, release.yml written (not run); README written. Not executed in CI.
 - §4.2 port contract: all 10 top-level ports of `kinetic_release_ctrl` match the spec names, directions, and widths.
