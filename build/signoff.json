@@ -1,0 +1,89 @@
+{
+ "schema_version": "1.0",
+ "lec_status": "PASS",
+ "scc_loops": 0,
+ "baseline_class2_pct": 4.2,
+ "hardened_class2_pct": 0.0,
+ "class2_reduction_pct": 100.0,
+ "area_overhead_pct": 4.0114,
+ "scrub_recovery_pct": 100.0,
+ "sky130_signoff": {
+  "drc_errors": null,
+  "lvs_errors": null,
+  "wns_ns": null,
+  "status": "NOT_RUN: OpenLane/Docker/Sky130 PDK unavailable on this host"
+ },
+ "hardening": {
+  "selected": [
+   "u_fsm__rpm_ok_cnt_q",
+   "u_fsm__state_q",
+   "u_lead__fire_phase_q",
+   "u_trk__cnt_q",
+   "u_trk__period_q"
+  ],
+  "selection": {
+   "budget_cells": 1109,
+   "used_cells": 169,
+   "coverage_value": 16.140867,
+   "candidates": 5,
+   "chosen": [
+    "u_fsm__rpm_ok_cnt_q",
+    "u_fsm__state_q",
+    "u_lead__fire_phase_q",
+    "u_trk__cnt_q",
+    "u_trk__period_q"
+   ]
+  }
+ },
+ "details": {
+  "lec": {
+   "scc_loops": 0,
+   "equivalence": {
+    "status": "PASS",
+    "exit": 0,
+    "method": "bounded sat miter from reset, 40 cycles (unbounded equiv_induct exceeded 10 min; 120-cycle miter OOM-killed on 2 GB host)",
+    "bound_cycles": 40,
+    "log": "build/lec/final/equiv_bounded_reset.log"
+   },
+   "status": "PASS",
+   "wall_s": 385.9
+  },
+  "closure": {
+   "baseline_class2_pct": 4.2,
+   "hardened_class2_pct": 0.0,
+   "class2_reduction_pct": 100.0,
+   "baseline_full_chip_class2_pct": 0.2,
+   "hardened_full_chip_class2_pct": 0.0,
+   "area_overhead_pct": 4.0114,
+   "hardened_cells": 3293,
+   "baseline_cells": 3166,
+   "scrub_recovery_pct": 100.0,
+   "sequential": {
+    "seus_injected": 100,
+    "scrub_checks": 100,
+    "scrub_recovered": 100,
+    "scrub_recovery_pct": 100.0,
+    "fire_cycles": [
+     482
+    ],
+    "golden_fire": 480,
+    "abort_cycle": null,
+    "final_state": 6,
+    "golden_final_state": 6
+   },
+   "safe_sweep": {
+    "trials": 3886,
+    "uncommanded_fire": 0,
+    "uncommanded_fire_trials": []
+   },
+   "manifest": {
+    "population": "gnc_cone/full_chip",
+    "trials": 1000,
+    "seed": 42
+   },
+   "area_method": "raw read_verilog -> proc -> flatten -> area_cells, identical for both sides",
+   "area_superseded": "earlier 36.7837 used sanitized discovery count for hardened (4559) vs sanitized baseline (3333): invalid, retired"
+  },
+  "baseline_full_chip_class2_pct": 0.2
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "scc_loops": 0,
+ "equivalence": {
+  "status": "PASS",
+  "exit": 0,
+  "method": "bounded sat miter from reset, 40 cycles (unbounded equiv_induct exceeded 10 min; 120-cycle miter OOM-killed on 2 GB host)",
+  "bound_cycles": 40,
+  "log": "build/lec/final/equiv_bounded_reset.log"
+ },
+ "status": "PASS",
+ "wall_s": 385.9
+}

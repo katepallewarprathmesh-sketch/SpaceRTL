@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0",
+  "rtl_sha256": "45c4c4c1f3e9046fbd027ef9d3f220a7ec95bbf7e0686d1c0e33474264ee6788",
+  "top_module": "kinetic_release_ctrl",
+  "baseline_cells": 3333,
+  "registers": [
+    {
+      "cell_id": "met_q",
+      "hier_path": "met_q",
+      "width": 32,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 35
+    },
+    {
+      "cell_id": "rev_done_q",
+      "hier_path": "rev_done_q",
+      "width": 1,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 6
+    },
+    {
+      "cell_id": "u_bb__frozen_q",
+      "hier_path": "u_bb.frozen_q",
+      "width": 1,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 20
+    },
+    {
+      "cell_id": "u_bb__post_cnt_q",
+      "hier_path": "u_bb.post_cnt_q",
+      "width": 5,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 25
+    },
+    {
+      "cell_id": "u_bb__ring_q",
+      "hier_path": "u_bb.ring_q",
+      "width": 3456,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 13632
+    },
+    {
+      "cell_id": "u_bb__wr_ptr_q",
+      "hier_path": "u_bb.wr_ptr_q",
+      "width": 6,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 11
+    },
+    {
+      "cell_id": "u_fsm__fire_a_q",
+      "hier_path": "u_fsm.fire_a_q",
+      "width": 1,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 16
+    },
+    {
+      "cell_id": "u_fsm__fire_b_q",
+      "hier_path": "u_fsm.fire_b_q",
+      "width": 1,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 16
+    },
+    {
+      "cell_id": "u_fsm__fire_c_q",
+      "hier_path": "u_fsm.fire_c_q",
+      "width": 1,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 16
+    },
+    {
+      "cell_id": "u_fsm__phase_lock_q",
+      "hier_path": "u_fsm.phase_lock_q",
+      "width": 1,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 31
+    },
+    {
+      "cell_id": "u_fsm__rpm_lock_q",
+      "hier_path": "u_fsm.rpm_lock_q",
+      "width": 1,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 41
+    },
+    {
+      "cell_id": "u_fsm__rpm_ok_cnt_q",
+      "hier_path": "u_fsm.rpm_ok_cnt_q",
+      "width": 2,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 42
+    },
+    {
+      "cell_id": "u_fsm__state_q",
+      "hier_path": "u_fsm.state_q",
+      "width": 3,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 105
+    },
+    {
+      "cell_id": "u_lead__fire_phase_q",
+      "hier_path": "u_lead.fire_phase_q",
+      "width": 32,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 41
+    },
+    {
+      "cell_id": "u_sync__prev_q",
+      "hier_path": "u_sync.prev_q",
+      "width": 1,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 3
+    },
+    {
+      "cell_id": "u_sync__s1_q",
+      "hier_path": "u_sync.s1_q",
+      "width": 1,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 2
+    },
+    {
+      "cell_id": "u_sync__s2_q",
+      "hier_path": "u_sync.s2_q",
+      "width": 1,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 3
+    },
+    {
+      "cell_id": "u_trk__accel_q",
+      "hier_path": "u_trk.accel_q",
+      "width": 32,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 42
+    },
+    {
+      "cell_id": "u_trk__cnt_q",
+      "hier_path": "u_trk.cnt_q",
+      "width": 32,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 40
+    },
+    {
+      "cell_id": "u_trk__period_q",
+      "hier_path": "u_trk.period_q",
+      "width": 32,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 40
+    },
+    {
+      "cell_id": "u_wd__disc_cnt_q",
+      "hier_path": "u_wd.disc_cnt_q",
+      "width": 8,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 23
+    },
+    {
+      "cell_id": "u_wd__disc_prev_q",
+      "hier_path": "u_wd.disc_prev_q",
+      "width": 1,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 9
+    },
+    {
+      "cell_id": "u_wd__trip_q",
+      "hier_path": "u_wd.trip_q",
+      "width": 1,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 16
+    },
+    {
+      "cell_id": "u_wd__wd_cnt_q",
+      "hier_path": "u_wd.wd_cnt_q",
+      "width": 32,
+      "clk": "clk_sys",
+      "rst": "rst_n (sync, active-low)",
+      "est_cells": 43
+    }
+  ]
+}

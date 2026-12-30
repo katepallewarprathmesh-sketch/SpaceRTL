@@ -1,4 +1,16 @@
-build/
+# Generated build outputs are not versioned, except the small measured
+# evidence files that the test suite asserts on (see tests/).
+build/*
+!build/baseline.json
+!build/register_map.json
+!build/signoff.json
+!build/final_hardened.v
+!build/closure/
+build/closure/*
+!build/closure/closure_result.json
+!build/lec/
+build/lec/*
+!build/lec/final_result.json
 __pycache__/
 *.pyc
 .pytest_cache/

@@ -1,0 +1,36 @@
+{
+ "baseline_class2_pct": 4.2,
+ "hardened_class2_pct": 0.0,
+ "class2_reduction_pct": 100.0,
+ "baseline_full_chip_class2_pct": 0.2,
+ "hardened_full_chip_class2_pct": 0.0,
+ "area_overhead_pct": 4.0114,
+ "hardened_cells": 3293,
+ "baseline_cells": 3166,
+ "scrub_recovery_pct": 100.0,
+ "sequential": {
+  "seus_injected": 100,
+  "scrub_checks": 100,
+  "scrub_recovered": 100,
+  "scrub_recovery_pct": 100.0,
+  "fire_cycles": [
+   482
+  ],
+  "golden_fire": 480,
+  "abort_cycle": null,
+  "final_state": 6,
+  "golden_final_state": 6
+ },
+ "safe_sweep": {
+  "trials": 3886,
+  "uncommanded_fire": 0,
+  "uncommanded_fire_trials": []
+ },
+ "manifest": {
+  "population": "gnc_cone/full_chip",
+  "trials": 1000,
+  "seed": 42
+ },
+ "area_method": "raw read_verilog -> proc -> flatten -> area_cells, identical for both sides",
+ "area_superseded": "earlier 36.7837 used sanitized discovery count for hardened (4559) vs sanitized baseline (3333): invalid, retired"
+}
