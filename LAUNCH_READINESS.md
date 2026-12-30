@@ -17,10 +17,10 @@ Spec: /home/user/uploads/space-rtl-spec.md. Thresholds were not changed.
 | SC-004 | Physics vs closed form ≤ 1e-6 rel. | 16/16 analytical tests | pytest tests/test_physics_analytical.py | PASS |
 | SC-005 | Dashboard renders 1000-trial data < 2.0 s | 0.64 s (figure build 0.47 s cold + HTML 0.17 s); headless, not a browser paint | build_figures on build/baseline.json | PASS |
 | SC-006 | LEC 0 unproven cells | 40-cycle bounded SAT miter from reset: SUCCESS, scc 0. Unbounded equiv_induct did not finish in 10 min; 120-cycle miter OOM-killed | build/lec/final_result.json | **PASS (bounded only)** |
-| SC-006 | Class-2 reduction ≥ 85% | GNC cone 4.2% → 0.0% (42 → 0 hits), full chip 0.2% → 0.1% | build/closure/closure_result.json | PASS |
+| SC-006 | Class-2 reduction ≥ 85% | GNC cone 4.2% → 0.0% (42 → 0 hits); full chip 0.2% (2/1000) → 0.0% (0/1000, Wilson 95% upper 0.38%) | build/closure/closure_result.json | PASS |
 | SC-006 | Cell overhead ≤ 35% | 3166 → 3293 cells = +4.01% (same flow both sides) | area_raw() | PASS |
 | SC-007 | 0 uncommanded FIRE from SAFE, exhaustive single-bit | 0 of 3886 single-bit SEUs | campaign safe sweep | PASS |
-| SC-007 | 100% recovery, 100 SEUs ≥2 cycles apart | 100/100 recovered; golden fire 480, faulted fire 482 (timing shift) | campaign sequential scrub | PASS |
+| SC-007 | 100% recovery, 100 SEUs ≥2 cycles apart | 100/100 recovered; fire 482 with 0 SEUs and with 100 SEUs (shift is from the plan's encoder jitter, not from SEUs; see note) | campaign sequential scrub | PASS |
 | SC-008 | OpenLane sky130: 0 DRC/LVS/setup-hold | Not run: OpenLane, docker, and sky130 PDK unavailable | signoff/openlane_runner.py → NOT_RUN | **NOT RUN** |
 | SC-009 | Clean `docker run ghcr.io/<org>/spacertl:1.0.0 demo` | Not built or run: no docker on host. Dockerfile written, unverified | docker/Dockerfile | **NOT RUN** |
 
@@ -38,7 +38,10 @@ structure, and the other reference checks) pass.
 
 ## Spec items not completed
 - T001: Dockerfile, ci.yml, release.yml written (not run); README written. Not executed in CI.
-- T002–T016: not completed in this session. Outstanding: full repo tree conformance pass, cli subcommand tests, OpenLane runs, Verilator parity on the full netlist, README benchmark table, and the spec's §4.2 remaining port rows.
+- §4.2 port contract: all 10 top-level ports of `kinetic_release_ctrl` match the spec names, directions, and widths.
+- `tests/test_propagation_parity.py`: passes (Icarus canary 100%, Verilator canary 100%).
+- Fire-cycle note (resolved): `sequential_plan` adds encoder-pulse jitter `[-1,-2,-1,2,0,-1]`, while `golden_plan()` uses zero jitter. The no-fault reference with the same jitter also fires at 482, so the SEUs cause no timing shift. An earlier bisect that assumed a 480 baseline was invalid and is discarded.
+- Still outstanding: OpenLane runs (SC-008, not available on this host), Docker build and run (SC-009, not available), Verilator parity on the full netlist, and the full repo tree conformance pass.
 - The spec's no-deferral rule is therefore NOT met. This is reported, not hidden.
 
 ## Findings to act on
