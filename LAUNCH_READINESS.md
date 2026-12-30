@@ -27,6 +27,15 @@ Spec: /home/user/uploads/space-rtl-spec.md. Thresholds were not changed.
 **Summary: 9 gates pass fully or in part; 2 fail (SC-001, SC-002 baseline threshold); 2 not run (SC-008, SC-009); SC-003 replay partial; SC-006 LEC bounded.**
 The test suite: 28 pass, 1 fails (SC-002 baseline threshold).
 
+## CI status (intentionally red)
+
+The `ci` workflow is red on purpose. The reference-RTL step fails
+`test_baseline_class2_exceeds_15_percent_gnc`: the unhardened GNC-cone Class-2 rate is
+4.2%, and SC-002 requires more than 15%. The threshold is not relaxed, skipped, or
+xfailed. CI turns green only when this gate is met by a measured run or by an
+approved spec amendment. The other CI steps (lint, physics, canary, LEC, e2e
+structure, and the other reference checks) pass.
+
 ## Spec items not completed
 - T001: Dockerfile, ci.yml, release.yml written (not run); README written. Not executed in CI.
 - T002–T016: not completed in this session. Outstanding: full repo tree conformance pass, cli subcommand tests, OpenLane runs, Verilator parity on the full netlist, README benchmark table, and the spec's §4.2 remaining port rows.
